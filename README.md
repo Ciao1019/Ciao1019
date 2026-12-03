@@ -7,8 +7,6 @@
 ## 📊 GitHub Stats
 
 <p align="center">
-  <a href="https://github.com/Ciao1019"><img height="185" src="https://github-readme-stats.vercel.app/api?username=Ciao1019&show_icons=true&theme=radical&show=reviews" alt="Ciao1019's GitHub Stats" /></a>
-  &nbsp;
   <a href="https://ghfind.com/u/ciao1019?ref=badge"><img height="185" src="https://ghfind.com/api/card/mini/ciao1019?theme=dark" alt="GitHub Roast 评分卡" /></a>
 </p>
 
