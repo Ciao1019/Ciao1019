@@ -1,3 +1,11 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-banner-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/profile-banner-light.svg" />
+  <img width="100%" alt="Hi, I'm CiZai — contribution pixels converge into a personal greeting" src="assets/profile-banner-light.svg" />
+</picture>
+
+<br />
+
 ## 👨‍💻 About Me
 
 > 👋 你好，我是 **CiZai**，一个普普通通的程序员，目前就职于 **金山办公 (WPS)**。热爱 **Coding** 与 **AI**，写代码之余喜欢玩 **Minecraft** ⛏️。
