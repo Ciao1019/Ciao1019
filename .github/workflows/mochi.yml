@@ -1,0 +1,18 @@
+name: mochi
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  mochi:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: sohamd22/mochi-github@v1
+        with:
+          name: CiZai
+          role: Agent & Design Engineer at Kingsoft Office (WPS)
+          fields: coding, ai, minecraft
+          path: assets
