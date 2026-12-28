@@ -10,9 +10,48 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: sohamd22/mochi-github@v1
+      - name: checkout mochi generator
+        uses: actions/checkout@v7
         with:
-          name: CiZai
-          role: Agent & Design Engineer at Kingsoft Office (WPS)
-          fields: coding, ai, minecraft
-          path: assets
+          repository: sohamd22/mochi-github
+          ref: v1
+          path: .mochi-src
+      - name: draw mochi
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import os, sys
+          sys.path.insert(0, ".mochi-src")
+          import card
+
+          user = os.environ.get("GITHUB_REPOSITORY_OWNER", "Ciao1019")
+          days, kinds, _ = card.load(None, user)
+          s = card.read(days, kinds, south=False, mood="thrilled")
+          last_active = max((d for d, c in days.items() if c), default=max(days))
+          if s["count"] == 0 or (max(days) - last_active).days >= 2:
+              s["count"], s["when"] = s["week"], "this week"
+          s["items"] = ["pencil", "scarf"]
+          me = {
+              "name": "Ciao1019",
+              "role": "Agent & Design Engineer at Kingsoft Office (WPS)",
+              "fields": "coding, ai, minecraft",
+              "logo": None,
+              "color": None,
+          }
+          os.makedirs("assets", exist_ok=True)
+          for theme in card.THEMES:
+              for layout, suffix in (("wide", ""), ("phone", "-phone")):
+                  with open(f"assets/mochi-{theme}{suffix}.svg", "w", encoding="utf-8") as f:
+                      f.write(card.draw(s, theme, me, layout))
+          PY
+      - name: save him if he changed
+        run: |
+          rm -rf .mochi-src
+          pictures=(assets/mochi-{light,dark}{,-phone}.svg)
+          git add "${pictures[@]}"
+          if git diff --cached --quiet -- "${pictures[@]}"; then echo "he hasn't changed"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Redraw Mochi" -- "${pictures[@]}"
+          git push
